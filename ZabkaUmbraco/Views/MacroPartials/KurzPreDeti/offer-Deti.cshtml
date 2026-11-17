@@ -1,0 +1,118 @@
+﻿@inherits Umbraco.Web.Macros.PartialViewMacroPage
+@{
+    /*skuska nahrady za ahref cez mediapicker > hl.stranka ma media picker a v nom vyberiem aktuality > str.zobrazenia*/
+    var odkazNaAktuality = Umbraco.AssignedContentItem.Value<IPublishedContent>("odkazAktuality");
+}
+
+<div class="sekcia-kurzplavania">
+    <div class="container">
+        <div class="kurzplavania-nasekurzy-header">
+            <h2>Naše kurzy</h2>
+            <p>Ponúkame kurzy pre všetky vekové kategórie a úrovne</p>
+        </div>
+        <div class="kurz-plavania-grid">
+            <div class="kurzplavania-predplaveckapriprava kurzplavania-border">
+                <div class="kurzplavania-box-header">
+                    <div>
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Predplavecká príprava
+                        </h3>
+                        <span>
+                            6-7 rokov
+                        </span>
+                    </div>
+                </div>
+                <p class="kurzplavania-box-telo">
+                    Hravé zoznámenie s vodou pre najmenších. Deti sa naučia základy pohybu vo vode v bezpečnom prostredí.
+                </p>
+                <ul class="kurzplavania-box-list">
+                    <li>
+                        Malé skupiny (cca 6 detí)
+                    </li>
+                    <li>
+                        12 - hodinový kurz plávania (8x1,5 hod)
+                    </li>
+                    <li>
+                        Cena 125,- Eur
+                    </li>
+                </ul>
+            </div>
+            <div class="kurzplavania-zaklady kurzplavania-border">
+                <div class="kurzplavania-box-header">
+                    <div>
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Základný kurz plávania
+                        </h3>
+                        <span>
+                            8-9 rokov
+                        </span>
+                    </div>
+                </div>
+                <p class="kurzplavania-box-telo">
+                    Systematická výuka plávania pre deti školského veku. Od prvkového plávania až po plávanie bez pomôcok.
+                </p>
+                <ul class="kurzplavania-box-list">
+                    <li>
+                        Skupiny podľa úrovne
+                    </li>
+                    <li>
+                        12 - hodinový kurz plávania (8x1,5 hod)
+                    </li>
+                    <li>
+                        Cena 125,- Eur
+                    </li>
+                </ul>
+            </div>
+            <div class="kurzplavania-zdokonalovanie kurzplavania-border">
+                <div class="kurzplavania-box-header">
+                    <div>
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Zdokonaľovací kurz
+                        </h3>
+                        <span>
+                            9-15 rokov
+                        </span>
+                    </div>
+                </div>
+                <p class="kurzplavania-box-telo">
+                    Pre deti, ktoré už vedia plávať. Zdokonalenie techniky, výdrže a rýchlosti.
+                </p>
+                <ul class="kurzplavania-box-list">
+                    <li>
+                        Plavecké štýly kraul, prsia, znak
+                    </li>
+                    <li>
+                        12 - hodinový kurz plávania (8x1,5 hod)
+                    </li>
+                    <li>
+                        90 min / lekcia
+                    </li>
+                </ul>
+            </div>
+            <div class="kurz-plavania-aktuality">
+
+                <div class="kurzplavania-aktuality-obrazok">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h3>Aktuality</h3>
+                <p>Aktuálne informácie ku kurzom pre deti</p>
+                <div>
+                    @if (odkazNaAktuality != null)
+                    {
+                        <a href="@odkazNaAktuality.Url()"><i class="fa-solid fa-bullhorn"></i>Zobraziť aktuality</a>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

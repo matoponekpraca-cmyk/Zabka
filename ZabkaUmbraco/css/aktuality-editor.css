@@ -1,0 +1,64 @@
+
+
+/**umb_name:Hlavicka*/
+h3 {
+	color: rgb(29, 175, 161);
+	font-size: 12px;
+	font-weight: normal;
+	text-align: center;
+	letter-spacing: 2px;
+	text-transform: uppercase;
+	margin: 0px 0px 8px 0px;
+}
+
+/**umb_name:Nadpis*/
+h1 {
+	color: rgb(15,38,46);
+	font-size: 30px;
+	font-weight: 700;
+	text-align: center;
+	margin: 0px 0px 12px 0px;
+}
+
+/**umb_name:Datum*/
+h4 {
+	color: rgb(98,123,132);
+	font-size: 15px;
+	font-weight: normal;
+	text-align: center;
+}
+
+/**umb_name:Červená centrofixa*/
+.cervena-centrofixa {
+	background-color: red;
+}
+
+/**umb_name:Oranžová centrofixa*/
+.oranzova-centrofixa {
+	background-color: #ffcc00;
+}
+
+/**umb_name:Zelená centrofixa*/
+.zelena-centrofixa {
+	background-color: #339966;
+}
+
+/**umb_name:Červený text*/
+.cerveny-text {
+	color: red;
+}
+
+/**umb_name:AkrylModrá text*/
+.akrylmodra-text {
+	color: #1cadad;
+}
+
+/**umb_name:Žltá centrofixa*/
+.zlta-centrofixa {
+	background-color:yellow;
+}
+
+/**umb_name:Normálny text*/
+.normalnytext-text {
+	color: #333;
+}

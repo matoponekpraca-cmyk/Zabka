@@ -1,0 +1,48 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@{
+    var albumPages = Model.Children().Where(childPage => childPage.IsDocumentType("fotoAlbum")).OrderByDescending(albumPage => albumPage.Value<int>("albumYear"));
+
+}
+
+<div class="background-fotogaleria-levelone">
+    <div class="container">
+        <div class="hero-fotogaleria-levelone">
+            <i class="fa-solid fa-camera"></i>
+            <h1>Fotogaléria</h1>
+            <p>Momentky z našich kurzov</p>
+        </div>
+    </div>
+    <div class="hero-wave-fotogaleria-levelone">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="white"></path>
+        </svg>
+    </div>
+</div>
+<div class="sekcia-fotogaleria">
+    <div class="container">
+        <div class="fotogaleria-levelone-header">
+            <h2>Albumy podľa roku</h2>
+            <p>Kliknite na rok a pozrite si fotky z jednotlivých kurzov</p>
+        </div>
+        <div class="fotogaleria-rok-grid">
+            @foreach (var albumPage in albumPages)
+            {
+                var albumCoverImage = albumPage.Value<IPublishedContent>("albumCoverImage");
+                <div class="fotogaleria-levelone-gridbox">
+                    <a href="@albumPage.Url()">
+                        @if (albumCoverImage != null)
+                        {
+                            <img src="@albumCoverImage.GetCropUrl(width: 450, quality: 80, furtherOptions: "&autorotate=true")" decoding="async" alt="@albumPage.Name">
+                        }
+                        <div class="fotogalerie-levelone-popisbox">
+                            <h3>@albumPage.Name</h3>
+                            <p>Jarný a jesenný kurz plávania</p>
+                        </div>
+
+                    </a>
+                </div>
+
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+﻿@inherits Umbraco.Web.Macros.PartialViewMacroPage
+@using ZabkaUmbraco.lib.Models.UmbracoCmsContent
+@using ZabkaUmbraco.lib.Repositories.UmbracoCmsContent
+@{
+    Text textPreKontakt = TextRepository.GetFromUmbraco(Umbraco);
+}
+
+
+<div class="kurz-zs-kontakt">
+    <div class="container">
+        <div class="text">
+            <h2>Kontakt</h2>
+            <p>Neváhajte nás kontaktovať</p>
+        </div>
+        <div class="flex-zalozky">
+            <div class="box-zalozka">
+                <i class="fa-solid fa-location-dot"></i>
+                <p>Organizacia</p>
+                <div class="lines">
+                    <p class="p1">@textPreKontakt.NazovOrganizacieS.</p>
+                    <p class="p1">@textPreKontakt.SidloOrganizacieS</p>
+                    <p class="p1">IČO: @textPreKontakt.IcoS</p>
+                    <p class="p1">DIČ: @textPreKontakt.DicS</p>
+                </div>
+            </div>
+            <div class="box-zalozka">
+                <i class="fa-solid fa-phone"></i>
+                <p>Telefón</p>
+                <div class="lines lines-telefon">
+                    <p class="p1">Kurzy pre deti: <span>@textPreKontakt.KurzyPreZsTelefon</span></p>
+                </div>
+            </div>
+            <div class="box-zalozka">
+                <i class="fa-regular fa-envelope"></i>
+                <p>Email</p>
+                <div class="lines">
+                    <p class="p1">@textPreKontakt.Email</p>
+                </div>
+            </div>
+            <div class="box-zalozka">
+                <i class="fa-solid fa-building-columns"></i>
+                <p>Číslo účtu</p>
+                <div class="lines lines-ucet">
+                    <p class="p1">názov účtu: <span>@textPreKontakt.NazovUctuS</span></p>
+                    <p class="p1">číslo účtu: <span>@textPreKontakt.CisloUctuS</span></p>
+                    <p class="p1">IBAN: <span>@textPreKontakt.IbanS</span></p>
+                    <p class="p1">SWIFT: <span>@textPreKontakt.SwiftS</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

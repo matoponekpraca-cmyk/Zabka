@@ -1,0 +1,89 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@{
+    var season = Model.Value<string>("season");
+    var courseType = Model.Value<string>("courseType");
+    var albumYear = Model.Parent.Value<int>("albumYear");
+    var photos = Model.Value<IEnumerable<IPublishedContent>>("photos");
+    var zobrazovanyAlbum = Model.Value<string>("displayName");
+
+    /*Seo pomocka > automatizacia*/
+    var typKurzuSklonovany = courseType == "Základný" ? "základného" : "zdokonaľujúceho";
+    var nazovSezony = (season ?? "").ToLower();
+
+    ViewBag.NadpisStranky = zobrazovanyAlbum + " – " + nazovSezony + " kurz plávania " + albumYear + " | Plavecká škola Žabka";
+    ViewBag.PopisStranky = "Fotky zo " + typKurzuSklonovany + " kurzu plávania pre deti, " + zobrazovanyAlbum + ", " + nazovSezony + " kurz " + albumYear + ". Plavecká škola Žabka.";
+}
+
+<script src="@Url.Content("~/Scripts/lightslider.min.js")" type="text/javascript"></script>
+
+<div class="background-fotogaleria-levelthree">
+    <div class="container">
+        <div class="hero-fotogaleria-levelthree">
+            <i class="fa-solid fa-camera"></i>
+            <h1>@zobrazovanyAlbum</h1>
+            <h2>Fotky z kurzov plávania @albumYear</h2>
+            <h3>@season – @courseType</h3>
+        </div>
+    </div>
+    <div class="hero-wave-fotogaleria-levelthree">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="white"></path>
+        </svg>
+    </div>
+</div>
+
+<div class="sekcia-fotogaleria-levelthree">
+    <div class="container">
+        <a href="@Model.Parent.Url()"><i class="fa-solid fa-arrow-left-long"></i> Späť na foto album</a>
+
+        @if (photos != null && photos.Any())
+        {
+            @* Počet fotiek, ktoré sa načítajú hneď. Ostatné sa načítajú až pri doscrolovaní (jQuery Lazy) *@
+            var pocetHnedNacitanychFotiek = 12;
+            var poradieFotky = 0;
+            var popisFotky = "plavecká škola Žabka, " + zobrazovanyAlbum + ", " + courseType + ", " + season + ", " + albumYear;
+
+            <div class="fotogaleria-fotos-grid">
+                @foreach (var photo in photos)
+                {
+                    var adresaNahladu = photo.GetCropUrl(width: 600, height: 600, furtherOptions: "&autorotate=true");
+                    var adresaVelkejVerzie = photo.GetCropUrl(width: 1600, upScale: false, furtherOptions: "&autorotate=true");
+
+                    <div class="fotogaleria-foto-gridbox">
+                        <a href="@photo.Url()" data-velka="@adresaVelkejVerzie" class="fotogaleria-foto-odkaz">
+                            @if (poradieFotky < pocetHnedNacitanychFotiek)
+                            {
+                                <img src="@adresaNahladu" width="400" height="400" decoding="async" alt="@popisFotky" />
+                            }
+                            else
+                            {
+                                <img class="lazy" data-src="@adresaNahladu" width="400" height="400" decoding="async" alt="@popisFotky" />
+                            }
+                        </a>
+                    </div>
+
+                    poradieFotky++;
+                }
+            </div>
+        }
+        else
+        {
+            <p>Fotky ešte nie sú pridané</p>
+        }
+    </div>
+</div>
+
+@* Prehliadač fotiek na celú obrazovku, zobrazí sa až po kliknutí na fotku *@
+<div class="fotogaleria-prehliadac" id="fotogaleriaPrehliadac" style="display: none;">
+    <div class="fotogaleria-prehliadac-lista">
+        <div class="fotogaleria-prehliadac-pocitadlo"></div>
+        <button type="button" class="fotogaleria-prehliadac-zavriet" aria-label="Zavrieť prehliadač">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+    <ul id="fotogaleriaSlider"></ul>
+</div>
+
+
+<script src="@Url.Content("~/Scripts/fotogaleria-prehliadac.js?v1")" type="text/javascript"></script>
+

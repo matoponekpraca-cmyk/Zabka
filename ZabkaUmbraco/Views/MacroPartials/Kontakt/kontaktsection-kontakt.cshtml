@@ -1,0 +1,40 @@
+﻿@inherits Umbraco.Web.Macros.PartialViewMacroPage
+@using ZabkaUmbraco.lib.Models.UmbracoCmsContent
+@using ZabkaUmbraco.lib.Repositories.UmbracoCmsContent
+@{
+    Text textPreKontakt = TextRepository.GetFromUmbraco(Umbraco);
+}
+
+<div class="kontakt-kontaktneudaje">
+    <h2>Kontaktné údaje</h2>
+    <div class="kontaktudaje-wraper">
+        <div class="vnutro-wraper">
+            <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div class="vnutro-wraper">
+            <p class="p-velke">Adresa</p>
+            <p class="p-stredne">Čadca,Slovensko</p>
+            <p class="p-male">Mestský bazén</p>
+        </div>
+    </div>
+    <div class="kontaktudaje-wraper">
+        <div class="vnutro-wraper">
+            <i class="fa-solid fa-phone"></i>
+        </div>
+        <div class="vnutro-wraper">
+            <p class="p-telefon">Telefón</p>
+            <p class="p-kurzy">Kurzy plávania pre deti: <span>@textPreKontakt.KurzyPreDetiTelefon</span></p>
+            <p class="p-kurzy">Kurzy pre ZŠ: <span>@textPreKontakt.KurzyPreZsTelefon</span></p>
+            <p class="p-kurzy">Plavecký klub: <span>@textPreKontakt.PlaveckyKlubTelefon</span></p>
+        </div>
+    </div>
+    <div class="kontaktudaje-wraper">
+        <div class="vnutro-wraper">
+            <i class="fa-regular fa-envelope"></i>
+        </div>
+        <div class="vnutro-wraper">
+            <p class="p-velke">Email</p>
+            <p class="p-stredne">@textPreKontakt.Email</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,187 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@{
+    var groupPages = Model.Children().Where(childPage => childPage.IsDocumentType("fotoSkupina"));
+    var albumYear = Model.Value<int>("albumYear");
+    var autumnBasicGroups = groupPages.Where(groupPage => groupPage.Value<string>("season") == "Jesenný" && groupPage.Value<string>("courseType") == "Základný");
+    var autumnAdvancedGroups = groupPages.Where(groupPage => groupPage.Value<string>("season") == "Jesenný" && groupPage.Value<string>("courseType") == "Zdokonaľujúci");
+    var springBasicGroups = groupPages.Where(groupPage => groupPage.Value<string>("season") == "Jarný" && groupPage.Value<string>("courseType") == "Základný");
+    var springAdvancedGroups = groupPages.Where(groupPage => groupPage.Value<string>("season") == "Jarný" && groupPage.Value<string>("courseType") == "Zdokonaľujúci");
+
+    var pocetHnedNacitanychKariet = 4;
+    var poradieKarty = 0;
+}
+
+<div class="background-fotogaleria-leveldva">
+    <div class="container">
+        <div class="hero-fotogaleria-leveldva">
+            <i class="fa-solid fa-camera"></i>
+            <h1>@Model.Name</h1>
+            <p>Fotky z kurzov plávania v tomto roku</p>
+        </div>
+    </div>
+    <div class="hero-wave-fotogaleria-leveldva">
+        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+            <path d="M0,40 C360,80 720,0 1080,40 C1260,60 1380,50 1440,40 L1440,80 L0,80 Z" fill="white"></path>
+        </svg>
+    </div>
+</div>
+
+<div class="sekcia-fotogaleria-leveldva">
+    <div class="container">
+        <a href="@Model.Parent.Url()"><i class="fa-solid fa-arrow-left-long"></i> Späť na fotogalériu</a>
+        <div class="jesennykurz-zakladny">
+            <h2>Jesenný kurz plávania @albumYear</h2>
+            <h3>Základný kurz pre deti - Žubrienka a Žabka</h3>
+            <div class="fotogaleria-albumy-grid">
+                @{ poradieKarty = 0; }
+                @foreach (var autumnBasicGroup in autumnBasicGroups)
+                {
+                    var groupCoverImage = autumnBasicGroup.Value<IPublishedContent>("groupCoverImage");
+                    var zobrazovanyAlbum = autumnBasicGroup.Value<string>("displayName");
+                    <div class="fotogaleria-leveltwo-gridbox">
+                        <a href="@autumnBasicGroup.Url()">
+                            @if (groupCoverImage != null)
+                            {
+                                var adresaTitulnejFotky = groupCoverImage.GetCropUrl(width: 450, height: 338, quality: 80, furtherOptions: "&autorotate=true");
+                                if (poradieKarty < pocetHnedNacitanychKariet)
+                                {
+                                    <img src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                                else
+                                {
+                                    <img class="lazy" data-src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                            }
+                            <h4>@zobrazovanyAlbum</h4>
+                        </a>
+                    </div>
+                    poradieKarty++;
+                }
+                @* Prázdna karta, ak v sekcii ešte nie je žiadny album *@
+                @if (!autumnBasicGroups.Any())
+                {
+                    <div class="fotogaleria-leveltwo-gridbox fotogaleria-leveltwo-gridbox-prazdna">
+                        <div class="fotogaleria-prazdna-fotka"></div>
+                        <h4>&nbsp;</h4>
+                        <span>Obsah albumu sa pripravuje</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="jesennykurz-zdokonalujuci">
+            <h3>Zdokonaľujúci kurz pre deti - Delfín</h3>
+            <div class="fotogaleria-albumy-grid">
+                @{ poradieKarty = 0; }
+                @foreach (var autumnAdvancedGroup in autumnAdvancedGroups)
+                {
+                    var groupCoverImage = autumnAdvancedGroup.Value<IPublishedContent>("groupCoverImage");
+                    var zobrazovanyAlbum = autumnAdvancedGroup.Value<string>("displayName");
+                    <div class="fotogaleria-leveltwo-gridbox">
+                        <a href="@autumnAdvancedGroup.Url()">
+                            @if (groupCoverImage != null)
+                            {
+                                var adresaTitulnejFotky = groupCoverImage.GetCropUrl(width: 450, height: 338, quality: 80, furtherOptions: "&autorotate=true");
+                                if (poradieKarty < pocetHnedNacitanychKariet)
+                                {
+                                    <img src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                                else
+                                {
+                                    <img class="lazy" data-src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                            }
+                            <h4>@zobrazovanyAlbum</h4>
+                        </a>
+                    </div>
+                    poradieKarty++;
+                }
+                @* Prázdna karta, ak v sekcii ešte nie je žiadny album *@
+                @if (!autumnAdvancedGroups.Any())
+                {
+                    <div class="fotogaleria-leveltwo-gridbox fotogaleria-leveltwo-gridbox-prazdna">
+                        <div class="fotogaleria-prazdna-fotka"></div>
+                        <h4>&nbsp;</h4>
+                        <span>Obsah albumu sa pripravuje</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="jarnykurz-zakladny">
+            <h2>Jarný kurz plávania @albumYear</h2>
+            <h3>Základný kurz pre deti - Žubrienka a Žabka</h3>
+            <div class="fotogaleria-albumy-grid">
+                @{ poradieKarty = 0; }
+                @foreach (var springBasicGroup in springBasicGroups)
+                {
+                    var groupCoverImage = springBasicGroup.Value<IPublishedContent>("groupCoverImage");
+                    var zobrazovanyAlbum = springBasicGroup.Value<string>("displayName");
+                    <div class="fotogaleria-leveltwo-gridbox">
+                        <a href="@springBasicGroup.Url()">
+                            @if (groupCoverImage != null)
+                            {
+                                var adresaTitulnejFotky = groupCoverImage.GetCropUrl(width: 450, height: 338, quality: 80, furtherOptions: "&autorotate=true");
+                                if (poradieKarty < pocetHnedNacitanychKariet)
+                                {
+                                    <img src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                                else
+                                {
+                                    <img class="lazy" data-src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                            }
+                            <h4>@zobrazovanyAlbum</h4>
+                        </a>
+                    </div>
+                    poradieKarty++;
+                }
+                @* Prázdna karta, ak v sekcii ešte nie je žiadny album *@
+                @if (!springBasicGroups.Any())
+                {
+                    <div class="fotogaleria-leveltwo-gridbox fotogaleria-leveltwo-gridbox-prazdna">
+                        <div class="fotogaleria-prazdna-fotka"></div>
+                        <h4>&nbsp;</h4>
+                        <span>Obsah albumu sa pripravuje</span>
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="jarnykurz-zdokonalujuci">
+            <h3>Zdokonaľujúci kurz pre deti - Delfín</h3>
+            <div class="fotogaleria-albumy-grid">
+                @{ poradieKarty = 0; }
+                @foreach (var springAdvancedGroup in springAdvancedGroups)
+                {
+                    var groupCoverImage = springAdvancedGroup.Value<IPublishedContent>("groupCoverImage");
+                    var zobrazovanyAlbum = springAdvancedGroup.Value<string>("displayName");
+                    <div class="fotogaleria-leveltwo-gridbox">
+                        <a href="@springAdvancedGroup.Url()">
+                            @if (groupCoverImage != null)
+                            {
+                                var adresaTitulnejFotky = groupCoverImage.GetCropUrl(width: 450, height: 338, quality: 80, furtherOptions: "&autorotate=true");
+                                if (poradieKarty < pocetHnedNacitanychKariet)
+                                {
+                                    <img src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                                else
+                                {
+                                    <img class="lazy" data-src="@adresaTitulnejFotky" width="450" height="338" decoding="async" alt="@zobrazovanyAlbum" />
+                                }
+                            }
+                            <h4>@zobrazovanyAlbum</h4>
+                        </a>
+                    </div>
+                    poradieKarty++;
+                }
+                @* Prázdna karta, ak v sekcii ešte nie je žiadny album *@
+                @if (!springAdvancedGroups.Any())
+                {
+                    <div class="fotogaleria-leveltwo-gridbox fotogaleria-leveltwo-gridbox-prazdna">
+                        <div class="fotogaleria-prazdna-fotka"></div>
+                        <h4>&nbsp;</h4>
+                        <span>Obsah albumu sa pripravuje</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

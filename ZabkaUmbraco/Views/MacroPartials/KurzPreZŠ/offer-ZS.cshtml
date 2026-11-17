@@ -1,0 +1,89 @@
+﻿@inherits Umbraco.Web.Macros.PartialViewMacroPage
+@{
+    /*skuska nahrady za ahref cez mediapicker > hl.stranka ma media picker a v nom vyberiem aktuality > str.zobrazenia*/
+    var odkazNaAktuality = Umbraco.AssignedContentItem.Value<IPublishedContent>("odkazAktuality");
+}
+
+<div class="sekcia-kurzzs">
+    <div class="container">
+        <div class="kurzyzs-nasekurzy-header">
+            <h2>Naše kurzy pre ZŠ</h2>
+            <p>Kurzy prispôsobené jednotlivým ročníkom základnej školy</p>
+        </div>
+        <div class="kurz-zs-grid">
+            <div class="kurzplavania-zakladnykurz kurzyzs-border">
+                <div class="kurzyzs-box-header">
+                    <div>
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Plávanie pre 3. – 5. ročník
+                        </h3>
+                        <span>
+                            Základný plavecký výcvik
+                        </span>
+                    </div>
+                </div>
+                <p class="kurzyzs-box-telo">
+                    Osvojenie si základov pohybu vo vode, systematická výuka plaveckých spôsobov kraul, prsia, znak.
+                </p>
+                <ul class="kurzplavania-box-list">
+                    <li>
+                        Zaradenie detí podľa výkonnosti
+                    </li>
+                    <li>
+                        10-hodinový týždenný kurz
+                    </li>
+                    <li>
+                        45,- eur
+                    </li>
+                </ul>
+            </div>
+            <div class="kurzplavania-zdokonalujuci kurzyzs-border">
+                <div class="kurzyzs-box-header">
+                    <div>
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Plávanie pre 6. – 9. ročník
+                        </h3>
+                        <span>
+                            Zdokonaľujúci plavecký výcvik
+                        </span>
+                    </div>
+                </div>
+                <p class="kurzyzs-box-telo">
+                    Pre žiakov, ktorí už vedia plávať. Zdokonalenie techniky, výdrže a rýchlosti s dôrazom na správnu plaveckú prax.
+                </p>
+                <ul class="kurzplavania-box-list">
+                    <li>
+                        Zdokonalenie plaveckých štýlov
+                    </li>
+                    <li>
+                        10-hodinový týždenný kurz
+                    </li>
+                    <li>
+                        45,- eur
+                    </li>
+                </ul>
+            </div>
+            <div class="kurz-zs-aktuality">
+
+                <div class="kurzyzs-aktuality-obrazok">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h3>Aktuality</h3>
+                <p>Aktuálne informácie ku kurzom pre ZŠ</p>
+                <div>
+                    @if (odkazNaAktuality != null)
+                    {
+                        <a href="@odkazNaAktuality.Url()"><i class="fa-solid fa-bullhorn"></i>Zobraziť aktuality</a>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

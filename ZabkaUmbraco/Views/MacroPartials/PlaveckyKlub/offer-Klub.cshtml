@@ -1,0 +1,87 @@
+﻿@inherits Umbraco.Web.Macros.PartialViewMacroPage
+@{
+    /*skuska nahrady za ahref cez mediapicker > hl.stranka ma media picker a v nom vyberiem aktuality > str.zobrazenia*/
+    var odkazNaAktuality = Umbraco.AssignedContentItem.Value<IPublishedContent>("odkazAktuality");
+}
+
+<div class="sekcia-plaveckyklub">
+    <div class="container">
+        <div class="plaveckyklub-nasekurzy-header">
+            <h2>Naše aktivity</h2>
+            <p>Plavecký klub ŽABKA Čadca združuje mladých športovcov</p>
+        </div>
+        <div class="plaveckyklub-grid">
+            <div class="plaveckyklub-zavodne plaveckyklub-border">
+                <div class="plaveckyklub-box-header">
+                    <div>
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Závodné plávanie
+                        </h3>
+                        <span>
+                            Príprava na súťaže
+                        </span>
+                    </div>
+                </div>
+                <p class="plaveckyklub-box-telo">
+                    Tréningové jednotky zamerané na zdokonaľovanie plaveckej techniky a prípravu na súťaže.
+                </p>
+                <ul class="plaveckyklub-box-list">
+                    <li>
+                        3 x 1,5 hod týždenne plavecký tréning
+                    </li>
+                    <li>
+                        Kondičná príprava blokovou formou
+                    </li>
+                    <li>
+                        Členský poplatok za rok 2 x 130 €
+                    </li>
+                </ul>
+            </div>
+            <div class="plaveckyklub-kondicne plaveckyklub-border">
+                <div class="plaveckyklub-box-header">
+                    <div>
+                        <i class="fa-solid fa-water"></i>
+                    </div>
+                    <div>
+                        <h3>
+                            Kondičné plávanie
+                        </h3>
+                        <span>
+                            Zdokonaľovanie plaveckej techniky
+                        </span>
+                    </div>
+                </div>
+                <p class="plaveckyklub-box-telo">
+                    Tréningové jednotky zamerané na zdokonaľovanie plaveckej techniky.
+                </p>
+                <ul class="plaveckyklub-box-list">
+                    <li>
+                        2 x 1 hod týždenne plavecký tréning
+                    </li>
+                    <li>
+                        Členský poplatok za rok 2 x 100 €
+                    </li>
+                </ul>
+            </div>
+            <div class="plaveckyklub-aktuality">
+
+                <div class="plaveckyklub-aktuality-obrazok">
+                    <i class="fa-solid fa-bullhorn"></i>
+                </div>
+                <h3>Aktuality</h3>
+                <p>Aktuálne informácie pre plavecký klub</p>
+                <div>
+                    @if (odkazNaAktuality != null)
+                    {
+                        <a href="@odkazNaAktuality.Url()"><i class="fa-solid fa-bullhorn"></i>Zobraziť aktuality</a>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+

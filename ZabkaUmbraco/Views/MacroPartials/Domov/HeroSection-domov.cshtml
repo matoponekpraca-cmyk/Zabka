@@ -1,0 +1,72 @@
+﻿@inherits Umbraco.Web.Macros.PartialViewMacroPage
+
+
+<div class="background-img-main">
+    <img class="imgportfolio" src="@Url.Content("~/Styles/images/pozadie.png")" alt="Žabka" />
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 ">
+                <div class="mainpaig-block">
+                    <span class="font-body1"> 🐸 PLAVECKÁ ŠKOLA & PLAVECKÝ KLUB</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12" style="display:flex; justify-content:center; align-items:center; align-content:center;">
+                <div class="mainpaig-block">
+                    <h1 class="font-display">ŽABKA</h1>
+                </div>
+
+            </div>
+        </div>
+        <Div class="row">
+            <div class="col-md-12">
+                <div class="mainpaig-block">
+                    <p class="font-display"> "Od Žubrienky po pretekára"</p>
+
+                </div>
+            </div>
+        </Div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="mainpaig-block">
+                    <p class="font-body"> Kurzy plávania a športové aktivity pre deti v Mestskej plavárni Čadca </p>
+                </div>
+            </div>
+        </div>
+        @*<div class="row">
+                <div class="col-md-6">
+                    <div class="mainpaig-block-kurzy">
+                        <a href="@Url.Action("KurzyPlavania", "Home")" class="font-display"> Kurzy plávania</a>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="mainpaig-block-kontakt">
+                        <a href="@Url.Action("Kontakt", "Home")" class="font-display"> Kontaktuje nás </a>
+                    </div>
+                </div>
+            </div>*@
+    <div class="mainpage-block-odkazy">
+        <div class="mainpage-block-kurzy">
+            <a href="@Url.Content("~/kurzy-pre-deti")"> Kurzy plávania pre deti </a>
+        </div>
+        <div class="mainpage-block-kurzy">
+            <a href="@Url.Content("~/kurzy-pre-zs")"> Kurzy plávania pre ZŠ </a>
+        </div>
+        <div class="mainpage-block-kurzy">
+            <a href="@Url.Content("~/plavecky-klub")"> Plavecký klub</a>
+        </div>
+    </div>
+    </div>
+  
+      
+    <div class="hero-wave">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,60 C360,120 720,0 1080,60 C1260,90 1380,80 1440,60 L1440,120 L0,120 Z" fill="white"></path>
+        </svg>
+    </div>
+        
+   
+   
+</div>

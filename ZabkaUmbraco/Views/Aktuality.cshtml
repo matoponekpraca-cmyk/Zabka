@@ -1,0 +1,15 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@{
+    Layout = "_Layout.cshtml";
+    var prvaKategoria = Model.Children.FirstOrDefault();
+}
+
+@if (prvaKategoria != null)
+{
+    Response.Redirect(prvaKategoria.Url());
+}
+else
+{
+    Response.Redirect("/");
+}
+@Html.Partial("Aktuality/_HeroAktuality");

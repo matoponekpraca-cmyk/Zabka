@@ -1,0 +1,17 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@{
+    Layout = "_Layout.cshtml";
+    var season = Model.Value<string>("season");
+    var courseType = Model.Value<string>("courseType");
+    var albumYear = Model.Parent.Value<int>("albumYear");
+    var zobrazovanyAlbum = Model.Value<string>("displayName");
+
+    /*Seo pomocka > automatizacia*/
+    var typKurzuSklonovany = courseType == "Základný" ? "základného" : "zdokonaľujúceho";
+    var nazovSezony = (season ?? "").ToLower();
+
+    ViewBag.NadpisStranky = zobrazovanyAlbum + " – " + nazovSezony + " kurz plávania " + albumYear + " | Plavecká škola Žabka";
+    ViewBag.PopisStranky = "Fotky zo " + typKurzuSklonovany + " kurzu plávania pre deti, " + zobrazovanyAlbum + ", " + nazovSezony + " kurz " + albumYear + ". Plavecká škola Žabka.";
+}
+
+@Html.Partial("Fotogaleria/_FotoSkupinaObsah")
