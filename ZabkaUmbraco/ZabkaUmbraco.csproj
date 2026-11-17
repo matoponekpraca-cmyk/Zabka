@@ -4782,6 +4782,7 @@
     <Content Include="Views\MacroPartials\Kontakt\ContactForm.cshtml" />
     <Content Include="Views\MacroPartials\Kontakt\HeroSection-Kontakt.cshtml" />
     <Content Include="Views\MacroPartials\Kontakt\kontaktsection-kontakt.cshtml" />
+    <Content Include="Views\Partials\Aktuality\_AktualityObsah.cshtml" />
     <None Include="Views\Partials\Aktuality\_HeroAktuality.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

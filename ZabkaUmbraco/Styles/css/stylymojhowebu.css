@@ -2259,7 +2259,7 @@ container plav skola +zabka*/
 
 .jesennykurz-zakladny h2, .jarnykurz-zakladny h2 {
     margin: 0px 0px 32px 0px;
-    font-size: 30px;
+    font-size: clamp(2.5rem, 2.318rem + 0.568vw, 3rem);
     color: rgb(15, 38, 46);
     font-weight: 600;
 }
@@ -3260,3 +3260,36 @@ container plav skola +zabka*/
     height: 0;
     overflow: hidden;
 }
+
+/***********************************- FOOTER -******************************/
+.footer-background {
+    background-color:hsl(180 65% 25%);
+    padding:32px 24px;
+}
+
+.footer-header {
+    margin-bottom: 12px;
+    gap: 8px;
+    display: flex;
+    text-align: center;
+    justify-content: center;
+}
+
+    .footer-header span {
+        font-size: 20px;
+        font-weight: 700;
+        text-align: center;
+        color: rgb(255, 255, 255);
+        text-transform:uppercase;
+    }
+
+.footer-popis {
+    font-size: 14px;
+    font-weight: normal;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: center;
+}
+
+.footer-popis p {
+    margin: 0;
+}   

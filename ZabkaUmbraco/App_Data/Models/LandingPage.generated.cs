@@ -52,6 +52,13 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		public virtual global::Newtonsoft.Json.Linq.JToken GridContent => global::ZabkaUmbraco.lib.Models.UmbracoCmsContent.CmsContent.GetGridContent(this);
 
 		///<summary>
+		/// odkazAktuality: nahrada a href tagu
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		[ImplementPropertyType("odkazAktuality")]
+		public virtual global::Umbraco.Core.Models.PublishedContent.IPublishedContent OdkazAktuality => global::ZabkaUmbraco.lib.Models.UmbracoCmsContent.CmsContent.GetOdkazAktuality(this);
+
+		///<summary>
 		/// Menu Title: Názov stránky pre menu
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]

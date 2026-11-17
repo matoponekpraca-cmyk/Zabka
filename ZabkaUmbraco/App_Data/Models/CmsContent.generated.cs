@@ -26,6 +26,10 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		/// <summary>GridContent</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
 		global::Newtonsoft.Json.Linq.JToken GridContent { get; }
+
+		/// <summary>odkazAktuality</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		global::Umbraco.Core.Models.PublishedContent.IPublishedContent OdkazAktuality { get; }
 	}
 
 	/// <summary>CmsContent</summary>
@@ -63,5 +67,16 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		/// <summary>Static getter for GridContent</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
 		public static global::Newtonsoft.Json.Linq.JToken GetGridContent(ICmsContent that) => that.Value<global::Newtonsoft.Json.Linq.JToken>("gridContent");
+
+		///<summary>
+		/// odkazAktuality: nahrada a href tagu
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		[ImplementPropertyType("odkazAktuality")]
+		public virtual global::Umbraco.Core.Models.PublishedContent.IPublishedContent OdkazAktuality => GetOdkazAktuality(this);
+
+		/// <summary>Static getter for odkazAktuality</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		public static global::Umbraco.Core.Models.PublishedContent.IPublishedContent GetOdkazAktuality(ICmsContent that) => that.Value<global::Umbraco.Core.Models.PublishedContent.IPublishedContent>("odkazAktuality");
 	}
 }

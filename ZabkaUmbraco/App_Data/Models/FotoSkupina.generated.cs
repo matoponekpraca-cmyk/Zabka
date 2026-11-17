@@ -21,7 +21,7 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 {
 	/// <summary>FotoSkupina</summary>
 	[PublishedModel("fotoSkupina")]
-	public partial class FotoSkupina : PublishedContentModel, ISEO
+	public partial class FotoSkupina : PublishedContentModel
 	{
 		// helpers
 #pragma warning disable 0109 // new is redundant
@@ -52,6 +52,13 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		public virtual string CourseType => this.Value<string>("courseType");
 
 		///<summary>
+		/// Zobrazovaný názov
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		[ImplementPropertyType("displayName")]
+		public virtual string DisplayName => this.Value<string>("displayName");
+
+		///<summary>
 		/// Obrázok skupiny
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
@@ -71,33 +78,5 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
 		[ImplementPropertyType("season")]
 		public virtual string Season => this.Value<string>("season");
-
-		///<summary>
-		/// Menu Title: Názov stránky pre menu
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
-		[ImplementPropertyType("menuTitle")]
-		public virtual string MenuTitle => global::ZabkaUmbraco.lib.Models.UmbracoCmsContent.SEO.GetMenuTitle(this);
-
-		///<summary>
-		/// Meta Description: Popis stránky
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
-		[ImplementPropertyType("metaDescription")]
-		public virtual string MetaDescription => global::ZabkaUmbraco.lib.Models.UmbracoCmsContent.SEO.GetMetaDescription(this);
-
-		///<summary>
-		/// Page Title: Názov stránky
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
-		[ImplementPropertyType("pageTitle")]
-		public virtual string PageTitle => global::ZabkaUmbraco.lib.Models.UmbracoCmsContent.SEO.GetPageTitle(this);
-
-		///<summary>
-		/// UmbracoNaviHide: Ak je táto voľba zaškrtnutá, potom daná stránka nebude súčasťou menu
-		///</summary>
-		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
-		[ImplementPropertyType("umbracoNaviHide")]
-		public virtual bool UmbracoNaviHide => global::ZabkaUmbraco.lib.Models.UmbracoCmsContent.SEO.GetUmbracoNaviHide(this);
 	}
 }

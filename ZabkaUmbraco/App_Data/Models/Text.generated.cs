@@ -80,6 +80,13 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		public virtual string Email => this.Value<string>("email");
 
 		///<summary>
+		/// GDPR
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		[ImplementPropertyType("gdpr")]
+		public virtual global::Umbraco.Core.Models.MediaWithCrops Gdpr => this.Value<global::Umbraco.Core.Models.MediaWithCrops>("gdpr");
+
+		///<summary>
 		/// IbanO
 		///</summary>
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
@@ -197,5 +204,12 @@ namespace ZabkaUmbraco.lib.Models.UmbracoCmsContent
 		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
 		[ImplementPropertyType("swiftS")]
 		public virtual string SwiftS => this.Value<string>("swiftS");
+
+		///<summary>
+		/// zbierkaZakonov
+		///</summary>
+		[global::System.CodeDom.Compiler.GeneratedCodeAttribute("Umbraco.ModelsBuilder.Embedded", "8.18.15")]
+		[ImplementPropertyType("zbierkaZakonov")]
+		public virtual global::Umbraco.Core.Models.MediaWithCrops ZbierkaZakonov => this.Value<global::Umbraco.Core.Models.MediaWithCrops>("zbierkaZakonov");
 	}
 }

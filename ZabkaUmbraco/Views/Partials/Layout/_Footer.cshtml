@@ -1,8 +1,38 @@
 ﻿@inherits UmbracoViewPage
+@using ZabkaUmbraco.lib.Models.UmbracoCmsContent
+@using ZabkaUmbraco.lib.Repositories.UmbracoCmsContent
+@{
+    Text textPreKontakt = TextRepository.GetFromUmbraco(Umbraco);
+}
 
-<div class="container">
-    <div class="pata">
-        <hr />
-       Toto je peta eshopu
+<div class="footer-background">
+    <div class="container">
+        <div class="footer-header">
+            <span>(LOGO!!)</span><span>žabka</span>
+        </div>
+        <div class="footer-popis">
+            <p>&copy; @DateTime.Now.Year Plavecká škola & Športový klub ŽABKA. Všetky práva vyhradené.</p>
+        </div>
+        <div>
+            @if (textPreKontakt != null)
+            {
+                if (textPreKontakt.Gdpr != null)
+                {
+                    <p>
+                        Zásady ochrany osobných údajov si môžete zobraziť
+                        <a href="@textPreKontakt.Gdpr.Url()" target="_blank" rel="noopener noreferrer">TU</a>.
+                    </p>
+                }
+
+                if (textPreKontakt.ZbierkaZakonov != null)
+                {
+                    <p>
+                        Zbierku zákonov si môžete zobraziť
+                        <a href="@textPreKontakt.ZbierkaZakonov.Url()" target="_blank" rel="noopener noreferrer">TU</a>.
+                    </p>
+                }
+            }
+
+        </div>
     </div>
 </div>

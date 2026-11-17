@@ -1,22 +1,7 @@
 ﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
 @{
     Layout = "_Layout.cshtml";
-    var kategorieAktualit = Model.Parent.Children;
+
 }
 @Html.Partial("Aktuality/_HeroAktuality")
-<div class="aktuality-background">
-    <div class="container">
-        <div class="aktuality-tlacidla">
-            @foreach (var kategoria in kategorieAktualit)
-            {
-                var tlacidlo = kategoria.Value<string>("nazovKategorie");
-
-                <a href="@kategoria.Url()" class="@(kategoria.Id == Model.Id ? "aktivne" : "")">@tlacidlo</a>
-            }
-        </div>
-    <div class="aktuality-texteditor-box">
-        @Model.Value("aktualityText")
-    </div>
-    </div>
-</div>
-
+@Html.Partial("Aktuality/_AktualityObsah")
