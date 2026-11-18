@@ -10,29 +10,31 @@
         <div class="footer-header">
             <span>(LOGO!!)</span><span>žabka</span>
         </div>
+        @if (textPreKontakt != null)
+        {
+            <div class="footer-links">
+                @if (textPreKontakt.Gdpr != null)
+                {
+                    <a href="@textPreKontakt.Gdpr.Url()" target="_blank" rel="noopener noreferrer">
+                        Zásady ochrany osobných údajov
+                    </a>
+                }
+
+                @if (textPreKontakt.Gdpr != null && textPreKontakt.ZbierkaZakonov != null)
+                {
+                    <span class="separator">•</span>
+                }
+
+                @if (textPreKontakt.ZbierkaZakonov != null)
+                {
+                    <a href="@textPreKontakt.ZbierkaZakonov.Url()" target="_blank" rel="noopener noreferrer">
+                        Zbierka zákonov
+                    </a>
+                }
+            </div>
+        }
         <div class="footer-popis">
-            <p>&copy; @DateTime.Now.Year Plavecká škola & Športový klub ŽABKA. Všetky práva vyhradené.</p>
-        </div>
-        <div>
-            @if (textPreKontakt != null)
-            {
-                if (textPreKontakt.Gdpr != null)
-                {
-                    <p>
-                        Zásady ochrany osobných údajov si môžete zobraziť
-                        <a href="@textPreKontakt.Gdpr.Url()" target="_blank" rel="noopener noreferrer">TU</a>.
-                    </p>
-                }
-
-                if (textPreKontakt.ZbierkaZakonov != null)
-                {
-                    <p>
-                        Zbierku zákonov si môžete zobraziť
-                        <a href="@textPreKontakt.ZbierkaZakonov.Url()" target="_blank" rel="noopener noreferrer">TU</a>.
-                    </p>
-                }
-            }
-
+            <p>&copy; @DateTime.Now.Year Plavecká škola & Plavecký klub ŽABKA. Všetky práva vyhradené.</p>
         </div>
     </div>
 </div>
