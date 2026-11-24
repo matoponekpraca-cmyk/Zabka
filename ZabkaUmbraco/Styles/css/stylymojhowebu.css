@@ -3334,4 +3334,51 @@ a.level-three-spat {
         margin: 0;
     }
 
+/************************************- Stranka nenajdena -************************/
+.stranka-nenajdena {
+    background: linear-gradient(135deg, hsl(180 65% 25%), hsl(174 72% 40%), hsl(200 70% 35%));
+    display: grid;
+    place-items: center;
+    text-align: center;
+    min-height: 88.2vh;
+}
 
+/*.page-body:has(.stranka-nenajdena),
+.page-body:has(.stranka-nenajdena) :has(.stranka-nenajdena) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.stranka-nenajdena {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}*/
+
+    .stranka-nenajdena h1 {
+        font-size: clamp(3rem, 1.909rem + 3.409vw, 6rem);
+        font-weight: 700;
+        color: rgb(255, 255, 255);
+        margin: 0px 0px 16px 0px;
+    }
+
+.stranka-nenajdena p {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0px 0px 24px 0px;
+}
+
+    .stranka-nenajdena a {
+        text-decoration: none;
+        padding: 6px 12px;
+        background-color: rgb(255, 255, 255);
+        color: rgb(22, 105, 105);
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 9999px;
+        border: 0.7px solid rgb(218, 231, 231);
+        transition: all 0.2s ease-in-out;
+    }
