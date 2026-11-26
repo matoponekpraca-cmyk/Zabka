@@ -2062,6 +2062,8 @@
     <Content Include="Styles\images\ajax-loader.gif" />
     <Content Include="Styles\images\arrow-left.png" />
     <Content Include="Styles\images\arrow-right.png" />
+    <Content Include="Styles\images\Baner2.png" />
+    <Content Include="Styles\images\baner_3760.jpg" />
     <Content Include="Styles\images\foto\3dfe844ee8a6fda2eaf01956ffe6c6f0.jpg" />
     <Content Include="Styles\images\foto\4cf27f7f4dc7c82627831cd3fee31789.jpg" />
     <Content Include="Styles\images\foto\agnese-rudzite-kSxkjuDMY0Q-unsplash.jpg" />
@@ -2089,6 +2091,7 @@
     <Content Include="Styles\images\foto\urban-vintage-78A265wPiO4-unsplash.jpg" />
     <Content Include="Styles\images\foto\v2osk-1Z2niiBPg5A-unsplash.jpg" />
     <Content Include="Styles\images\logo.png" />
+    <Content Include="Styles\images\pozadie.jpg" />
     <Content Include="Styles\images\pozadie.png" />
     <Content Include="Umbraco\assets\css\canvasdesigner.css" />
     <Content Include="Umbraco\assets\css\installer.css" />
@@ -4784,6 +4787,7 @@
     <Content Include="Views\MacroPartials\Kontakt\kontaktsection-kontakt.cshtml" />
     <Content Include="Views\Partials\Aktuality\_AktualityObsah.cshtml" />
     <Content Include="Views\MacroPartials\strankanenajdena.cshtml" />
+    <Content Include="Styles\images\bannerskuska.webp" />
     <None Include="Views\Partials\Aktuality\_HeroAktuality.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

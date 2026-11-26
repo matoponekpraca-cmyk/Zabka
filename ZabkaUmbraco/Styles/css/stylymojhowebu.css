@@ -63,7 +63,7 @@ a:focus-visible {
     backdrop-filter: blur(16px) !important;
     color: rgb(15, 38, 46);
     background-image: none;
-    color:rgb(98, 123, 132);
+    color: rgb(98, 123, 132);
 }
 
 @media (max-width: 576px) {
@@ -71,19 +71,74 @@ a:focus-visible {
         background-color: rgba(255, 255, 255, 1) !important;
     }
 }
-/*****************************************-navbar*****************************************************/
 
-/*
-main background*/
-.imgportfolio {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
+.navbar-header a {
+    font-size: 24px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    background-image: linear-gradient(135deg, hsl(180 65% 25%), hsl(174 72% 40%), hsl(200 70% 35%));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;  
 }
+
+.navbar-default .container-navbar-flex {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    padding: 16px 24px !important;
+}
+
+    .navbar-default .container-navbar-flex::before,
+    .navbar-default .container-navbar-flex::after {
+        display: none !important;
+    }
+
+.navbar-default .navbar-nav {
+    float: none !important;
+    margin: 0 !important;
+}
+
+    .navbar-default .navbar-nav > li > a {
+        padding:0px;
+        
+    }
+
+.navbar-default .navbar-nav {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end !important;
+    width: auto !important;
+    gap: 32px;
+    float: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.navbar-nav::before,
+.navbar-nav::after {
+    display: none !important;
+    content: none !important;
+}
+
+    /*****************************************-navbar*****************************************************/
+    /*
+main background*/
+    .imgportfolio {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
 /*
 main background*/
 
