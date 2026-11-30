@@ -334,6 +334,8 @@
     <Content Include="appSettings.secret.config.example" />
     <Content Include="connectionStrings.secret.config" />
     <Content Include="connectionStrings.secret.config.Example" />
+    <Content Include="App_Plugins\Zabka\Views\Member\Login.cshtml" />
+    <Content Include="App_Plugins\Zabka\Views\Member\MemberInfo.cshtml" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\fotogaleria-prehliadac.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
@@ -4788,7 +4790,9 @@
     <Content Include="Views\Partials\Aktuality\_AktualityObsah.cshtml" />
     <Content Include="Views\MacroPartials\strankanenajdena.cshtml" />
     <Content Include="Styles\images\bannerskuska.webp" />
+    <Content Include="Views\MacroPartials\LoginForm.cshtml" />
     <None Include="Views\Partials\Aktuality\_HeroAktuality.cshtml" />
+    <Content Include="Views\ProtectedPage.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

@@ -64,7 +64,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Controllers\ContactController.cs" />
+    <Compile Include="Controllers\MemberController.cs" />
     <Compile Include="Controllers\_BaseController.cs" />
+    <Compile Include="Models\LoginModel.cs" />
     <Compile Include="Models\UmbracoCmsContent\CmsContent.generated.cs" />
     <Compile Include="Models\UmbracoCmsContent\File.generated.cs" />
     <Compile Include="Models\UmbracoCmsContent\Folder.generated.cs" />

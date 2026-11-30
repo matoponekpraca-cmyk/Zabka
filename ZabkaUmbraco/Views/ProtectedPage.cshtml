@@ -1,0 +1,8 @@
+﻿@inherits Umbraco.Web.Mvc.UmbracoViewPage
+@{
+    Layout = "layout.cshtml";
+}
+<div>
+    Menu clenskej sekcie
+</div>
+@Html.GetGridHtml(Model, "gridContent", "Bootstrap3")
