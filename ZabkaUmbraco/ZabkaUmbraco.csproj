@@ -326,6 +326,11 @@
     <Content Include="Scripts\bootstrap.min.js" />
     <Content Include="Scripts\chosen.jquery.js" />
     <Content Include="Scripts\chosen.jquery.min.js" />
+    <Content Include="Scripts\cookie-consent\config.js" />
+    <Content Include="Scripts\cookie-consent\cookieconsent.css" />
+    <Content Include="Scripts\cookie-consent\cookieconsent.umd.js" />
+    <Content Include="Scripts\cookie-consent\custom.css" />
+    <Content Include="Scripts\cookie-consent\LICENSE-vanilla-cookieconsent.txt" />
     <Content Include="Scripts\document.ready.js" />
     <Content Include="Scripts\document.ready.min.js" />
     <Content Include="App_Plugins\Zabka\Views\Contact\ContactForm.cshtml" />

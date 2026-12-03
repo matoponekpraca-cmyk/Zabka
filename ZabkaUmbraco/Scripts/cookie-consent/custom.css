@@ -1,0 +1,8 @@
+/* Voliteľné úpravy vzhľadu lišty. Ak nechceš nič meniť, nechaj súbor tak.
+   Farby upravíš cez premenné nižšie. */
+:root {
+  --cc-font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --cc-btn-primary-bg: #1f2937;
+  --cc-btn-primary-hover-bg: #000;
+  --cc-toggle-on-bg: #1f2937;
+}
