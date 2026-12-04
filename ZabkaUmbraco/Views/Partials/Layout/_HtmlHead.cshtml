@@ -1,8 +1,14 @@
 ﻿@inherits UmbracoViewPage
+@using ZabkaUmbraco.lib.Models.UmbracoCmsContent
+@using ZabkaUmbraco.lib.Repositories.UmbracoCmsContent
 @{
     @* Pomocka pre automatizaciu SEO fotogalerie, Ak stránka (napr. FotoSkupina) pripravila vlastný nadpis a popis cez ViewBag, použijú sa tie. Inak sa berie pole z Umbraca *@
     var nadpisStranky = ViewBag.NadpisStranky as string ?? Model.Value<string>("pageTitle");
     var popisStranky = ViewBag.PopisStranky as string ?? Model.Value<string>("metaDescription");
+
+    Text textCookies = TextRepository.GetFromUmbraco(Umbraco);
+    string policyUrl = (textCookies != null && textCookies.Gdpr != null) ? textCookies.Gdpr.Url() : "";
+
 }
 <head>
     @if (System.Configuration.ConfigurationManager.AppSettings["redirectToHttps"] == "true")
@@ -14,7 +20,7 @@
         </script>
     }
 
-   @*google analytics ktory tu mal byt sa vola v subore cookie-consent a aktivuje sa az po suhlase + 2 volanie a 2 scripty nizssie *@
+    @*google analytics ktory tu mal byt sa vola v subore cookie-consent a aktivuje sa az po suhlase + 2 volanie a 2 scripty nizssie *@
 
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,8 +34,7 @@
     <link rel="shortcut icon" href="@Url.Content("~/Styles/images/MatejPonek.jpg")" />
 
     <title>@nadpisStranky</title>
-    <link href="@Url.Content("~/Scripts/cookie-consent/cookieconsent.css")" rel="stylesheet" />
-    <link href="@Url.Content("~/Scripts/cookie-consent/custom.css")" rel="stylesheet" />
+    <link href="@Url.Content("~/Scripts/cookie-consent/cookie.min.css?v=2")" rel="stylesheet" />
 
     <link href="@Url.Content("~/Styles/css/bootstrap.min.css?ver=2")" type="text/css" rel="stylesheet" />
     <link href="@Url.Content("~/Styles/css/bootstrap-theme.min.css?v3")" type="text/css" rel="stylesheet" />
@@ -46,6 +51,7 @@
     <script src="@Url.Content("~/Scripts/jquery.lazy.min.js")" type="text/javascript"></script>
 
     <script src="@Url.Content("~/Scripts/cookie-consent/cookieconsent.umd.js")"></script>
-    <script src="@Url.Content("~/Scripts/cookie-consent/config.js?v=1")"></script>
+    <script>window.COOKIE_POLICY_URL = "@Html.Raw(HttpUtility.JavaScriptStringEncode(policyUrl))";</script>
+    <script src="@Url.Content("~/Scripts/cookie-consent/config.js?v=3")"></script>
 
 </head>

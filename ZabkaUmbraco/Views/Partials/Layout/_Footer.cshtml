@@ -3,6 +3,8 @@
 @using ZabkaUmbraco.lib.Repositories.UmbracoCmsContent
 @{
     Text textPreKontakt = TextRepository.GetFromUmbraco(Umbraco);
+    bool maGdpr = textPreKontakt != null && textPreKontakt.Gdpr != null;
+    bool maZakony = textPreKontakt != null && textPreKontakt.ZbierkaZakonov != null;
 }
 
 <div class="footer-background">
@@ -10,29 +12,27 @@
         <div class="footer-header">
             <span>(LOGO!!)</span><span>žabka</span>
         </div>
-        @if (textPreKontakt != null)
-        {
-            <div class="footer-links">
-                @if (textPreKontakt.Gdpr != null)
-                {
-                    <a href="@textPreKontakt.Gdpr.Url()" target="_blank" rel="noopener noreferrer">
-                        Zásady ochrany osobných údajov
-                    </a>
-                }
 
-                @if (textPreKontakt.Gdpr != null && textPreKontakt.ZbierkaZakonov != null)
-                {
-                    <span class="separator">•</span>
-                }
+        <div class="footer-links">
+            @if (maGdpr)
+            {
+                <a href="@textPreKontakt.Gdpr.Url()" target="_blank" rel="noopener noreferrer">
+                    Zásady ochrany osobných údajov
+                </a>
+                <span class="separator">•</span>
+            }
 
-                @if (textPreKontakt.ZbierkaZakonov != null)
-                {
-                    <a href="@textPreKontakt.ZbierkaZakonov.Url()" target="_blank" rel="noopener noreferrer">
-                        Zbierka zákonov
-                    </a>
-                }
-            </div>
-        }
+            @if (maZakony)
+            {
+                <a href="@textPreKontakt.ZbierkaZakonov.Url()" target="_blank" rel="noopener noreferrer">
+                    Zbierka zákonov
+                </a>
+                <span class="separator">•</span>
+            }
+
+            @* Tlačidlo na zmenu súhlasu s cookies. Musí byť dostupné na každej stránke. *@
+        <button type="button" class="cc-footer-btn" onclick="CookieConsent.showPreferences()">Nastavenia cookies</button>
+
         <div class="footer-popis">
             <p>&copy; @DateTime.Now.Year Plavecká škola & Plavecký klub ŽABKA. Všetky práva vyhradené.</p>
         </div>

@@ -1,0 +1,9 @@
+[
+  {
+    "outputFileName": "Scripts/cookie-consent/cookie.css",
+    "inputFiles": [
+      "Scripts/cookie-consent/cookieconsent.css",
+      "Scripts/cookie-consent/custom.css"
+    ]
+  }
+]

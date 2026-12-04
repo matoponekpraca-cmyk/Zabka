@@ -18,8 +18,9 @@ const COOKIE_SETTINGS = {
     // Použi len ak NEPOUŽÍVAŠ GTM (inak by sa analytika načítala dvakrát). Inak nechaj ''.
     gaId: 'G-7NGQZ2S87C',
 
-    // Adresa stránky so zásadami cookies (vytvor ju zo súboru zasady-cookies.html)
-    policyUrl: 'zasady-cookies.html',
+    // Adresa dokumentu so zásadami cookies.
+    // Ak ju šablóna webu nastaví do window.COOKIE_POLICY_URL, použije sa tá. Inak záložná adresa.
+    policyUrl: window.COOKIE_POLICY_URL || '/images/files/Z%C3%A1sady_OOU.pdf',
 
     // Jazyk lišty: 'sk' alebo 'en'
     language: 'sk',
@@ -105,7 +106,7 @@ const COOKIE_TEXTS = {
             acceptAllBtn: 'Prijať všetko',
             acceptNecessaryBtn: 'Odmietnuť všetko',
             showPreferencesBtn: 'Nastavenia',
-            footer: '<a href="' + COOKIE_SETTINGS.policyUrl + '">Zásady cookies</a>'
+            footer: '<a href="' + COOKIE_SETTINGS.policyUrl + '" target="_blank" rel="noopener noreferrer">Zásady cookies</a>'
         },
         preferencesModal: {
             title: 'Nastavenia cookies',
@@ -121,7 +122,9 @@ const COOKIE_TEXTS = {
                     cookieTable: {
                         headers: { name: 'Názov', description: 'Účel', duration: 'Platnosť' },
                         body: [
-                            { name: 'cc_cookie', description: 'Uchováva tvoj výber cookies', duration: '6 mesiacov' }
+                            { name: 'cc_cookie', description: 'Uchováva tvoj výber cookies', duration: '6 mesiacov' },
+                            { name: 'yourAuthCookie', description: 'Prihlásenie člena (len po prihlásení)', duration: 'krátka doba, kým si prihlásený' },
+                            { name: '__RequestVerificationToken', description: 'Ochrana formulárov pred zneužitím', duration: 'do zatvorenia prehliadača' }
                         ]
                     }
                 },
@@ -156,7 +159,7 @@ const COOKIE_TEXTS = {
             acceptAllBtn: 'Accept all',
             acceptNecessaryBtn: 'Reject all',
             showPreferencesBtn: 'Settings',
-            footer: '<a href="' + COOKIE_SETTINGS.policyUrl + '">Cookie policy</a>'
+            footer: '<a href="' + COOKIE_SETTINGS.policyUrl + '" target="_blank" rel="noopener noreferrer">Cookie policy</a>'
         },
         preferencesModal: {
             title: 'Cookie settings',
@@ -172,7 +175,9 @@ const COOKIE_TEXTS = {
                     cookieTable: {
                         headers: { name: 'Name', description: 'Purpose', duration: 'Duration' },
                         body: [
-                            { name: 'cc_cookie', description: 'Stores your cookie choice', duration: '6 months' }
+                            { name: 'cc_cookie', description: 'Stores your cookie choice', duration: '6 months' },
+                            { name: 'yourAuthCookie', description: 'Member login (only after logging in)', duration: 'short, while logged in' },
+                            { name: '__RequestVerificationToken', description: 'Protects forms against misuse', duration: 'until the browser is closed' }
                         ]
                     }
                 },

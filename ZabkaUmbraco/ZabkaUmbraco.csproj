@@ -327,6 +327,10 @@
     <Content Include="Scripts\chosen.jquery.js" />
     <Content Include="Scripts\chosen.jquery.min.js" />
     <Content Include="Scripts\cookie-consent\config.js" />
+    <Content Include="Scripts\cookie-consent\cookie.css" />
+    <Content Include="Scripts\cookie-consent\cookie.min.css">
+      <DependentUpon>cookie.css</DependentUpon>
+    </Content>
     <Content Include="Scripts\cookie-consent\cookieconsent.css" />
     <Content Include="Scripts\cookie-consent\cookieconsent.umd.js" />
     <Content Include="Scripts\cookie-consent\custom.css" />
@@ -341,6 +345,7 @@
     <Content Include="connectionStrings.secret.config.Example" />
     <Content Include="App_Plugins\Zabka\Views\Member\Login.cshtml" />
     <Content Include="App_Plugins\Zabka\Views\Member\MemberInfo.cshtml" />
+    <None Include="bundleconfig.json" />
     <None Include="Scripts\jquery-1.10.2.intellisense.js" />
     <Content Include="Scripts\fotogaleria-prehliadac.js" />
     <Content Include="Scripts\jquery-1.10.2.min.js" />
